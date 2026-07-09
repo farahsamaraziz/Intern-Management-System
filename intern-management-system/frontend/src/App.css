@@ -1,0 +1,505 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #2f3a8f;
+  --primary-dark: #232a6b;
+  --primary-light: #5661c9;
+  --accent: #17a689;
+  --accent-dark: #128a71;
+  --danger: #e0455a;
+  --amber: #e0932e;
+  --bg: #f2f4fa;
+  --card-bg: #ffffff;
+  --border: #e5e8f0;
+  --text: #1c2033;
+  --muted: #6d7387;
+  --shadow-sm: 0 1px 2px rgba(20, 24, 60, 0.06);
+  --shadow-md: 0 8px 24px rgba(30, 35, 90, 0.08);
+  --shadow-lg: 0 24px 48px rgba(20, 24, 60, 0.18);
+  --radius: 10px;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+}
+
+/* ---------- Auth page ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(23, 166, 137, 0.35), transparent 45%),
+    linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+  padding: 20px;
+}
+
+.auth-card {
+  background: var(--card-bg);
+  padding: 44px 40px;
+  border-radius: 18px;
+  width: 380px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.auth-card h1 {
+  margin: 0 0 6px;
+  color: var(--primary-dark);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 24px;
+  font-size: 0.92rem;
+}
+
+.auth-card form label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.auth-card input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(23, 166, 137, 0.15);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent-dark);
+  cursor: pointer;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  display: block;
+  padding: 0;
+}
+
+.link-btn:hover {
+  color: var(--primary);
+}
+
+.hint {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+  border-top: 1px dashed var(--border);
+  padding-top: 14px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(23, 166, 137, 0.3);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(23, 166, 137, 0.4);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover {
+  background: #e8ebf5;
+  border-color: var(--primary-light);
+}
+
+.btn-danger-small {
+  background: none;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  height: fit-content;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-danger-small:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ---------- Dashboard layout ---------- */
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 34px 24px 60px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-header h1 {
+  color: var(--primary-dark);
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.welcome-text {
+  color: var(--muted);
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .grid-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: var(--primary-dark);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Forms ---------- */
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.inline-form input,
+.inline-form textarea,
+.inline-form select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: var(--card-bg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inline-form input:focus,
+.inline-form textarea:focus,
+.inline-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(23, 166, 137, 0.12);
+}
+
+.inline-form textarea {
+  resize: vertical;
+  min-height: 54px;
+}
+
+.inline-form .btn-primary {
+  align-self: flex-start;
+}
+
+/* Submission form inside an intern's task card */
+.submission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.submission-form textarea,
+.submission-form input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: var(--bg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.submission-form textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+.submission-form textarea:focus,
+.submission-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 3px rgba(23, 166, 137, 0.12);
+}
+
+.submission-form .btn-primary {
+  align-self: flex-start;
+}
+
+/* ---------- Lists ---------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.list-item:hover {
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.list-item.active {
+  border-color: var(--accent);
+  background: #eafaf6;
+}
+
+.list-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-item {
+  cursor: default;
+}
+
+.task-item:hover {
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- Progress bars ---------- */
+.progress-bar-track {
+  background: var(--border);
+  border-radius: 20px;
+  height: 8px;
+  margin: 10px 0 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, var(--accent), #34c9a8);
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.35s ease;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+.badge-pending {
+  background: #fdf0dc;
+  color: var(--amber);
+}
+.badge-in-progress {
+  background: #e6ecff;
+  color: #3654e0;
+}
+.badge-completed {
+  background: #dff7ef;
+  color: #0e9c6f;
+}
+
+/* ---------- Misc ---------- */
+.error-banner {
+  background: #fdecee;
+  color: var(--danger);
+  padding: 11px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  border: 1px solid #f6c9cf;
+}
+
+.submission-box,
+.feedback-box {
+  background: var(--bg);
+  border-left: 3px solid var(--primary-light);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.submission-box a {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.feedback-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.feedback-row input {
+  flex: 1;
+  padding: 9px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.feedback-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.small-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+
+.small-label input[type='range'] {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--accent);
+}
+
+.summary-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 140px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-number {
+  font-family: 'Sora', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  line-height: 1.1;
+}
